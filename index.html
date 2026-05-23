@@ -1,0 +1,957 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Sudhakar N — DevOps Lead / Platform Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=JetBrains+Mono:wght@400;500;700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg-0: #0a0a0a;
+    --bg-1: #111108;
+    --bg-2: #161610;
+    --ink: #f5f5ec;
+    --ink-dim: #a8a89c;
+    --ink-mute: #6a6a60;
+    --neon: #ffe600;
+    --neon-soft: #fff48a;
+    --neon-deep: #d9c200;
+    --line: rgba(255, 230, 0, 0.14);
+    --line-strong: rgba(255, 230, 0, 0.35);
+    --grid: rgba(255, 230, 0, 0.045);
+    --font-display: 'Bebas Neue', sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+    --font-body: 'Outfit', sans-serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+
+  body {
+    background: var(--bg-0);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-weight: 300;
+    line-height: 1.6;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ============== ATMOSPHERIC BACKDROP ============== */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 50% at 20% 0%, rgba(255, 230, 0, 0.08), transparent 60%),
+      radial-gradient(ellipse 60% 40% at 100% 100%, rgba(255, 230, 0, 0.05), transparent 60%),
+      linear-gradient(180deg, #0a0a05 0%, #0a0a0a 50%, #08080a 100%);
+    z-index: -2;
+    pointer-events: none;
+  }
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(var(--grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size: 64px 64px;
+    z-index: -1;
+    pointer-events: none;
+    mask-image: radial-gradient(ellipse at center, black 30%, transparent 80%);
+  }
+
+  /* ============== NAV ============== */
+  .nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 18px 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(10, 10, 10, 0.7);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+  }
+  .logo {
+    font-family: var(--font-mono);
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: 0.05em;
+    color: var(--ink);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .logo-mark {
+    width: 28px; height: 28px;
+    border: 1px solid var(--neon);
+    color: var(--neon);
+    display: grid; place-items: center;
+    font-size: 12px;
+    text-shadow: 0 0 8px var(--neon);
+    transform: rotate(-3deg);
+  }
+  .nav-links {
+    display: flex;
+    gap: 36px;
+    list-style: none;
+  }
+  .nav-links a {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    color: var(--ink-dim);
+    text-decoration: none;
+    text-transform: uppercase;
+    position: relative;
+    padding: 4px 0;
+    transition: color 0.25s ease;
+  }
+  .nav-links a::before {
+    content: '';
+    position: absolute;
+    left: 0; bottom: -2px;
+    width: 0; height: 1px;
+    background: var(--neon);
+    box-shadow: 0 0 8px var(--neon);
+    transition: width 0.3s ease;
+  }
+  .nav-links a:hover { color: var(--neon); }
+  .nav-links a:hover::before { width: 100%; }
+  .nav-links .num {
+    color: var(--neon);
+    margin-right: 6px;
+    font-size: 10px;
+    opacity: 0.6;
+  }
+  .nav-cta {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--neon);
+    padding: 8px 16px;
+    border: 1px solid var(--line-strong);
+    text-decoration: none;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    transition: all 0.25s ease;
+  }
+  .nav-cta:hover {
+    background: var(--neon);
+    color: #000;
+    box-shadow: 0 0 20px var(--neon);
+  }
+
+  /* ============== LAYOUT ============== */
+  section {
+    padding: 140px 48px;
+    max-width: 1400px;
+    margin: 0 auto;
+    position: relative;
+    scroll-margin-top: 80px;
+  }
+  .section-label {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--neon);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .section-label::before {
+    content: '';
+    display: inline-block;
+    width: 32px; height: 1px;
+    background: var(--neon);
+    box-shadow: 0 0 6px var(--neon);
+  }
+  .section-title {
+    font-family: var(--font-display);
+    font-size: clamp(48px, 7vw, 96px);
+    line-height: 0.95;
+    letter-spacing: 0.01em;
+    margin-bottom: 60px;
+    color: var(--ink);
+  }
+  .section-title em {
+    font-style: normal;
+    color: var(--neon);
+    text-shadow: 0 0 24px rgba(255, 230, 0, 0.35);
+  }
+
+  /* ============== HERO ============== */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-top: 120px;
+    padding-bottom: 80px;
+  }
+  .hero-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--ink-dim);
+    letter-spacing: 0.1em;
+    padding: 8px 16px;
+    border: 1px solid var(--line);
+    border-radius: 100px;
+    width: fit-content;
+    margin-bottom: 32px;
+    animation: fadeUp 0.7s ease both;
+  }
+  .status-dot {
+    width: 8px; height: 8px;
+    background: var(--neon);
+    border-radius: 50%;
+    box-shadow: 0 0 10px var(--neon), 0 0 20px var(--neon);
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.85); }
+  }
+  .hero-name {
+    font-family: var(--font-display);
+    font-size: clamp(80px, 16vw, 240px);
+    line-height: 0.82;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+    margin-bottom: 16px;
+    animation: fadeUp 0.8s 0.1s ease both;
+  }
+  .hero-name .accent {
+    display: inline-block;
+    color: var(--neon);
+    text-shadow:
+      0 0 30px rgba(255, 230, 0, 0.5),
+      0 0 60px rgba(255, 230, 0, 0.25);
+    position: relative;
+  }
+  .hero-name .accent::after {
+    content: '_';
+    color: var(--neon);
+    animation: blink 1.1s step-end infinite;
+    margin-left: 4px;
+  }
+  @keyframes blink { 50% { opacity: 0; } }
+  .hero-role {
+    font-family: var(--font-mono);
+    font-size: clamp(14px, 1.2vw, 16px);
+    color: var(--ink-dim);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 40px;
+    animation: fadeUp 0.8s 0.2s ease both;
+  }
+  .hero-role span { color: var(--neon); }
+  .hero-caption {
+    font-family: var(--font-body);
+    font-weight: 300;
+    font-size: clamp(20px, 2vw, 28px);
+    line-height: 1.4;
+    max-width: 780px;
+    color: var(--ink);
+    margin-bottom: 56px;
+    animation: fadeUp 0.8s 0.3s ease both;
+  }
+  .hero-caption strong {
+    color: var(--neon);
+    font-weight: 500;
+  }
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    animation: fadeUp 0.8s 0.4s ease both;
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ============== NEON BUTTONS ============== */
+  .btn {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 18px 36px;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    border: none;
+    position: relative;
+    transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .btn-neon {
+    background: var(--neon);
+    color: #000;
+    box-shadow:
+      0 0 0 1px var(--neon),
+      0 0 20px rgba(255, 230, 0, 0.5),
+      0 0 40px rgba(255, 230, 0, 0.25),
+      inset 0 0 0 1px rgba(0, 0, 0, 0.1);
+  }
+  .btn-neon:hover {
+    transform: translateY(-2px);
+    box-shadow:
+      0 0 0 1px var(--neon),
+      0 0 30px rgba(255, 230, 0, 0.8),
+      0 0 60px rgba(255, 230, 0, 0.4),
+      0 8px 20px rgba(255, 230, 0, 0.2);
+  }
+  .btn-ghost {
+    background: transparent;
+    color: var(--neon);
+    border: 1px solid var(--neon);
+    box-shadow:
+      inset 0 0 0 0 var(--neon),
+      0 0 12px rgba(255, 230, 0, 0.15);
+  }
+  .btn-ghost:hover {
+    color: #000;
+    background: var(--neon);
+    box-shadow: 0 0 24px rgba(255, 230, 0, 0.6);
+  }
+  .btn .arrow {
+    display: inline-block;
+    transition: transform 0.3s ease;
+  }
+  .btn:hover .arrow {
+    transform: translateX(4px);
+  }
+
+  /* ============== HERO META STRIP ============== */
+  .meta-strip {
+    margin-top: 100px;
+    padding: 28px 0;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 32px;
+    animation: fadeUp 0.8s 0.5s ease both;
+  }
+  .meta-strip > div {
+    font-family: var(--font-mono);
+    font-size: 12px;
+  }
+  .meta-strip .label {
+    color: var(--ink-mute);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+    font-size: 10px;
+  }
+  .meta-strip .value {
+    color: var(--ink);
+    font-size: 14px;
+    font-weight: 500;
+  }
+
+  /* ============== ABOUT ============== */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+  }
+  .about-text p {
+    font-size: 19px;
+    line-height: 1.7;
+    color: var(--ink);
+    margin-bottom: 24px;
+  }
+  .about-text p.muted { color: var(--ink-dim); }
+  .about-text mark {
+    background: transparent;
+    color: var(--neon);
+    font-weight: 500;
+  }
+
+  .achievements {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+  }
+  .achievement {
+    background: var(--bg-1);
+    padding: 32px 24px;
+    position: relative;
+    transition: background 0.3s ease;
+  }
+  .achievement:hover { background: var(--bg-2); }
+  .achievement .num {
+    font-family: var(--font-display);
+    font-size: 64px;
+    line-height: 1;
+    color: var(--neon);
+    text-shadow: 0 0 20px rgba(255, 230, 0, 0.4);
+    margin-bottom: 8px;
+  }
+  .achievement .num small {
+    font-size: 28px;
+    color: var(--neon-soft);
+  }
+  .achievement .desc {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--ink-dim);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    line-height: 1.5;
+  }
+
+  /* ============== SKILLS ============== */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 32px;
+  }
+  .skill-cat {
+    border: 1px solid var(--line);
+    padding: 32px;
+    background: linear-gradient(180deg, var(--bg-1), var(--bg-0));
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.3s ease;
+  }
+  .skill-cat:hover {
+    border-color: var(--line-strong);
+  }
+  .skill-cat::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 2px;
+    background: var(--neon);
+    box-shadow: 0 0 12px var(--neon);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s ease;
+  }
+  .skill-cat:hover::before { transform: scaleX(1); }
+  .skill-cat h3 {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--neon);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .skill-cat .cat-num {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--ink-mute);
+    margin-bottom: 24px;
+  }
+  .skill-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .tag {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    padding: 8px 14px;
+    border: 1px solid var(--line);
+    color: var(--ink);
+    background: rgba(255, 230, 0, 0.02);
+    transition: all 0.2s ease;
+    cursor: default;
+  }
+  .tag:hover {
+    border-color: var(--neon);
+    color: var(--neon);
+    background: rgba(255, 230, 0, 0.08);
+    transform: translateY(-2px);
+  }
+
+  /* ============== EXPERIENCE ============== */
+  .timeline {
+    position: relative;
+    padding-left: 32px;
+  }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 8px; bottom: 8px;
+    width: 1px;
+    background: linear-gradient(180deg, var(--neon), var(--line), transparent);
+  }
+  .job {
+    position: relative;
+    padding-bottom: 64px;
+    padding-left: 32px;
+  }
+  .job:last-child { padding-bottom: 0; }
+  .job::before {
+    content: '';
+    position: absolute;
+    left: -5px; top: 8px;
+    width: 11px; height: 11px;
+    background: var(--bg-0);
+    border: 2px solid var(--neon);
+    box-shadow: 0 0 12px var(--neon);
+    transform: rotate(45deg);
+  }
+  .job-meta {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--neon);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .job-title {
+    font-family: var(--font-display);
+    font-size: 36px;
+    color: var(--ink);
+    margin-bottom: 4px;
+    line-height: 1.05;
+  }
+  .job-company {
+    font-family: var(--font-body);
+    font-size: 16px;
+    color: var(--ink-dim);
+    margin-bottom: 20px;
+  }
+  .job-company span { color: var(--neon); }
+  .job-bullets {
+    list-style: none;
+    max-width: 720px;
+  }
+  .job-bullets li {
+    position: relative;
+    padding-left: 24px;
+    color: var(--ink-dim);
+    font-size: 15px;
+    line-height: 1.65;
+    margin-bottom: 8px;
+  }
+  .job-bullets li::before {
+    content: '▸';
+    position: absolute;
+    left: 0;
+    color: var(--neon);
+  }
+
+  /* ============== CONTACT ============== */
+  .contact {
+    text-align: center;
+    padding-top: 120px;
+    padding-bottom: 80px;
+  }
+  .contact-pretitle {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--ink-dim);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+  }
+  .contact-title {
+    font-family: var(--font-display);
+    font-size: clamp(56px, 9vw, 140px);
+    line-height: 0.9;
+    margin-bottom: 40px;
+  }
+  .contact-title .stroke {
+    -webkit-text-stroke: 1.5px var(--neon);
+    color: transparent;
+    text-shadow: 0 0 30px rgba(255, 230, 0, 0.25);
+  }
+  .contact-email {
+    font-family: var(--font-mono);
+    font-size: 18px;
+    color: var(--neon);
+    text-decoration: none;
+    border-bottom: 1px solid var(--line-strong);
+    padding-bottom: 4px;
+    display: inline-block;
+    margin-bottom: 56px;
+    transition: all 0.25s ease;
+  }
+  .contact-email:hover {
+    text-shadow: 0 0 16px var(--neon);
+    border-color: var(--neon);
+  }
+  .contact-actions {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+
+  /* ============== FOOTER ============== */
+  footer {
+    padding: 32px 48px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--ink-mute);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  footer a { color: var(--ink-dim); text-decoration: none; }
+  footer a:hover { color: var(--neon); }
+
+  /* ============== RESPONSIVE ============== */
+  @media (max-width: 900px) {
+    .nav { padding: 14px 20px; }
+    .nav-links { display: none; }
+    section { padding: 100px 20px; }
+    .about-grid { grid-template-columns: 1fr; gap: 40px; }
+    .skills-grid { grid-template-columns: 1fr; }
+    .meta-strip { grid-template-columns: 1fr 1fr; gap: 20px; }
+    .hero-actions { gap: 12px; }
+    .btn { padding: 14px 24px; font-size: 12px; }
+    .achievement .num { font-size: 48px; }
+    footer { flex-direction: column; gap: 12px; text-align: center; padding: 24px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ============== NAV ============== -->
+<nav class="nav">
+  <a href="#home" class="logo">
+    <span class="logo-mark">⚡</span>
+    <span>SUDHAKAR_N</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#home"><span class="num">01</span>HOME</a></li>
+    <li><a href="#about"><span class="num">02</span>ABOUT</a></li>
+    <li><a href="#skills"><span class="num">03</span>STACK</a></li>
+    <li><a href="#experience"><span class="num">04</span>WORK</a></li>
+    <li><a href="#contact"><span class="num">05</span>CONTACT</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">LET'S TALK →</a>
+</nav>
+
+<!-- ============== HERO ============== -->
+<section class="hero" id="home">
+  <div class="hero-status">
+    <span class="status-dot"></span>
+    <span>AVAILABLE FOR PLATFORM ENGINEERING WORK</span>
+  </div>
+
+  <h1 class="hero-name">
+    SUDHAKAR<br>
+    <span class="accent">N</span>
+  </h1>
+
+  <p class="hero-role">
+    DEVOPS LEAD <span>//</span> PLATFORM ENGINEER <span>//</span> CLOUD ARCHITECT
+  </p>
+
+  <p class="hero-caption">
+    I build <strong>internal developer platforms</strong> that turn deployment chaos into self-service simplicity — wiring up Kubernetes, GitOps, and Terraform into systems that ship faster, scale further, and sleep easier.
+  </p>
+
+  <div class="hero-actions">
+    <a href="#experience" class="btn btn-neon">
+      EXPLORE WORK <span class="arrow">→</span>
+    </a>
+    <a href="#contact" class="btn btn-ghost">
+      GET IN TOUCH <span class="arrow">↗</span>
+    </a>
+  </div>
+
+  <div class="meta-strip">
+    <div>
+      <div class="label">Experience</div>
+      <div class="value">10+ Years</div>
+    </div>
+    <div>
+      <div class="label">Based In</div>
+      <div class="value">Bangalore, IN</div>
+    </div>
+    <div>
+      <div class="label">Currently</div>
+      <div class="value">Laerdal Bangalore</div>
+    </div>
+    <div>
+      <div class="label">Certified</div>
+      <div class="value">AWS SA · CKAD</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============== ABOUT ============== -->
+<section id="about">
+  <div class="section-label">02 · ABOUT</div>
+  <h2 class="section-title">Engineering the<br>roads <em>devs travel</em>.</h2>
+
+  <div class="about-grid">
+    <div class="about-text">
+      <p>
+        With <mark>10+ years</mark> in the trenches of DevOps and platform engineering, I design the infrastructure layer that everything else stands on — the kind nobody sees until it works flawlessly.
+      </p>
+      <p class="muted">
+        My focus is the unglamorous backbone of modern software: GitOps pipelines that deploy themselves, Kubernetes clusters that scale predictably, and Terraform-managed cloud estates that don't drift. I've led migrations for Fortune 500s, shipped GitOps workflows that lifted velocity by 65%, and cut deployment time by 87% through ruthless automation.
+      </p>
+      <p class="muted">
+        Right now I'm architecting an Internal Developer Platform — turning manual handoffs into self-service golden paths, so dev teams stop waiting on infra and start shipping.
+      </p>
+    </div>
+
+    <div class="achievements">
+      <div class="achievement">
+        <div class="num">87<small>%</small></div>
+        <div class="desc">Deployment time reduced via CI/CD automation</div>
+      </div>
+      <div class="achievement">
+        <div class="num">$450<small>K</small></div>
+        <div class="desc">Annual savings from microservices architecture</div>
+      </div>
+      <div class="achievement">
+        <div class="num">65<small>%</small></div>
+        <div class="desc">Dev velocity gain from GitOps workflows</div>
+      </div>
+      <div class="achievement">
+        <div class="num">40<small>%</small></div>
+        <div class="desc">Security vulnerabilities reduced at scale</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============== SKILLS ============== -->
+<section id="skills">
+  <div class="section-label">03 · TECH STACK</div>
+  <h2 class="section-title">The tools <em>I run on</em>.</h2>
+
+  <div class="skills-grid">
+    <div class="skill-cat">
+      <h3>☁ Cloud Platforms</h3>
+      <div class="cat-num">// 01</div>
+      <div class="skill-tags">
+        <span class="tag">AWS</span>
+        <span class="tag">GCP</span>
+        <span class="tag">Azure</span>
+        <span class="tag">RCP</span>
+        <span class="tag">AWS Certified SA</span>
+      </div>
+    </div>
+
+    <div class="skill-cat">
+      <h3>⎈ Containers &amp; Orchestration</h3>
+      <div class="cat-num">// 02</div>
+      <div class="skill-tags">
+        <span class="tag">Kubernetes</span>
+        <span class="tag">Docker</span>
+        <span class="tag">EKS</span>
+        <span class="tag">GKE</span>
+        <span class="tag">Docker Swarm</span>
+        <span class="tag">Robin</span>
+      </div>
+    </div>
+
+    <div class="skill-cat">
+      <h3>↻ CI/CD &amp; GitOps</h3>
+      <div class="cat-num">// 03</div>
+      <div class="skill-tags">
+        <span class="tag">ArgoCD</span>
+        <span class="tag">GitHub Actions</span>
+        <span class="tag">Jenkins</span>
+        <span class="tag">GitLab CI</span>
+        <span class="tag">SonarQube</span>
+        <span class="tag">JFrog</span>
+        <span class="tag">Nexus</span>
+      </div>
+    </div>
+
+    <div class="skill-cat">
+      <h3>⬡ Infrastructure as Code</h3>
+      <div class="cat-num">// 04</div>
+      <div class="skill-tags">
+        <span class="tag">Terraform</span>
+        <span class="tag">Pulumi</span>
+        <span class="tag">Ansible</span>
+        <span class="tag">Saltstack</span>
+        <span class="tag">Kustomize</span>
+      </div>
+    </div>
+
+    <div class="skill-cat">
+      <h3>◉ Observability &amp; Security</h3>
+      <div class="cat-num">// 05</div>
+      <div class="skill-tags">
+        <span class="tag">Datadog</span>
+        <span class="tag">Prometheus</span>
+        <span class="tag">Grafana</span>
+        <span class="tag">Zabbix</span>
+        <span class="tag">Vault</span>
+        <span class="tag">DevSecOps</span>
+      </div>
+    </div>
+
+    <div class="skill-cat">
+      <h3>⌘ Scripting &amp; Automation</h3>
+      <div class="cat-num">// 06</div>
+      <div class="skill-tags">
+        <span class="tag">Python</span>
+        <span class="tag">Bash</span>
+        <span class="tag">Airflow</span>
+        <span class="tag">Snowflake</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============== EXPERIENCE ============== -->
+<section id="experience">
+  <div class="section-label">04 · EXPERIENCE</div>
+  <h2 class="section-title">A decade of <em>shipping</em>.</h2>
+
+  <div class="timeline">
+    <div class="job">
+      <div class="job-meta">DEC 2024 — PRESENT · CURRENT</div>
+      <h3 class="job-title">DevOps Lead</h3>
+      <p class="job-company">Laerdal Bangalore LLP <span>// Bangalore</span></p>
+      <ul class="job-bullets">
+        <li>Architecting and managing scalable infrastructure across AWS and GCP environments</li>
+        <li>Building GitOps workflows with ArgoCD and GitHub Actions for self-service deployments</li>
+        <li>Provisioning multi-cloud resources end-to-end with Terraform</li>
+        <li>Setting up observability and alerting stacks for cloud-native workloads</li>
+      </ul>
+    </div>
+
+    <div class="job">
+      <div class="job-meta">SEP 2021 — NOV 2024 · 3 YRS 2 MOS</div>
+      <h3 class="job-title">Cloud Automation Engineer II</h3>
+      <p class="job-company">Rakuten <span>// Bangalore</span></p>
+      <ul class="job-bullets">
+        <li>Built RCP and AWS infrastructure for sandbox and staging environments</li>
+        <li>Maintained CI/CD pipelines powering BSS and OSS product lines</li>
+        <li>Rolled out Zabbix monitoring across the datacenter footprint</li>
+        <li>Developed Ansible roles for cluster addon integration; reduced vulnerabilities by 40%</li>
+        <li>Led migration of on-premises applications to the Robin platform</li>
+      </ul>
+    </div>
+
+    <div class="job">
+      <div class="job-meta">MAY 2019 — AUG 2021 · 2 YRS 4 MOS</div>
+      <h3 class="job-title">DevSecOps Engineer</h3>
+      <p class="job-company">Sony <span>// Payroll: Capgemini · Bangalore</span></p>
+      <ul class="job-bullets">
+        <li>Established data pipelines using GitHub, Airflow, Jenkins, and Snowflake</li>
+        <li>Built CI/CD pipelines with GitLab, Nexus, JFrog, Vault, Docker, GKE and EKS</li>
+        <li>Provisioned highly available AWS and GCP infrastructure using Terraform</li>
+        <li>Collaborated with CISO to establish cloud security monitoring</li>
+      </ul>
+    </div>
+
+    <div class="job">
+      <div class="job-meta">DEC 2016 — APR 2019 · 2 YRS 5 MOS</div>
+      <h3 class="job-title">DevOps Engineer</h3>
+      <p class="job-company">NetApp <span>// Payroll: TechMahindra · Bangalore</span></p>
+      <ul class="job-bullets">
+        <li>Championed TDD and left-shift testing — lifted code coverage from 0% to 80%</li>
+        <li>Developed CI/CD pipelines for Java and Python apps with Jenkins, Maven, Ansible, SonarQube</li>
+      </ul>
+    </div>
+
+    <div class="job">
+      <div class="job-meta">MAY 2015 — JUN 2016 · 1 YR 2 MOS</div>
+      <h3 class="job-title">Systems Engineer</h3>
+      <p class="job-company">HCL <span>// Payroll: Jconnect Infotech · Bangalore</span></p>
+      <ul class="job-bullets">
+        <li>Implemented and maintained VMware vSphere infrastructure</li>
+        <li>Configured virtual networks, storage, and core virtualization components</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============== CONTACT ============== -->
+<section id="contact" class="contact">
+  <div class="contact-pretitle">05 · GET IN TOUCH</div>
+  <h2 class="contact-title">
+    LET'S BUILD<br>
+    <span class="stroke">SOMETHING</span>
+  </h2>
+
+  <a href="mailto:siddu.devcloudops@gmail.com" class="contact-email">
+    siddu.devcloudops@gmail.com
+  </a>
+
+  <div class="contact-actions">
+    <a href="mailto:siddu.devcloudops@gmail.com" class="btn btn-neon">
+      SEND A MESSAGE <span class="arrow">→</span>
+    </a>
+    <a href="tel:+918217818607" class="btn btn-ghost">
+      +91 8217 818 607 <span class="arrow">↗</span>
+    </a>
+  </div>
+</section>
+
+<!-- ============== FOOTER ============== -->
+<footer>
+  <div>© 2026 · SUDHAKAR_N · ALL SYSTEMS OPERATIONAL <span style="color: var(--neon); text-shadow: 0 0 8px var(--neon);">●</span></div>
+  <div>BUILT WITH ☕ &amp; CI/CD IN BANGALORE</div>
+</footer>
+
+<script>
+  // Smooth scroll for all in-page anchor links (works for nav + buttons)
+  document.querySelectorAll('a[href^="#"]').forEach(link => {
+    link.addEventListener('click', (e) => {
+      const targetId = link.getAttribute('href');
+      if (targetId === '#' || targetId.length < 2) return;
+      const target = document.querySelector(targetId);
+      if (!target) return;
+      e.preventDefault();
+      const navHeight = document.querySelector('.nav').offsetHeight;
+      const top = target.getBoundingClientRect().top + window.pageYOffset - navHeight - 12;
+      window.scrollTo({ top, behavior: 'smooth' });
+      history.replaceState(null, '', targetId);
+    });
+  });
+
+  // Active section highlight in nav
+  const sections = document.querySelectorAll('section');
+  const navLinks = document.querySelectorAll('.nav-links a');
+
+  function setActive() {
+    let current = '';
+    const offset = 200;
+    sections.forEach(sec => {
+      const top = sec.offsetTop;
+      if (window.scrollY >= top - offset) current = sec.id;
+    });
+    navLinks.forEach(link => {
+      link.style.color = '';
+      if (link.getAttribute('href') === '#' + current) {
+        link.style.color = 'var(--neon)';
+      }
+    });
+  }
+  window.addEventListener('scroll', setActive);
+  setActive();
+</script>
+
+</body>
+</html>
